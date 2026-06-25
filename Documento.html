@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="luisa Maria Perez Badel">
+
+<title>Variación en la distancia recorrida y la extensión espacial de las trayectorias de jaguares (Panthera onca) monitoreados mediante telemetría GPS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="Documento_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Documento_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Documento_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Documento_files/libs/quarto-html/popper.min.js"></script>
+<script src="Documento_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Documento_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Documento_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Documento_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Documento_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Documento_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Documento_files/libs/bootstrap/bootstrap-efbb37e9afcc02144ebbc7afd12a776f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Variación en la distancia recorrida y la extensión espacial de las trayectorias de jaguares (<em>Panthera onca</em>) monitoreados mediante telemetría GPS</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>luisa Maria Perez Badel </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introducción" class="level1">
+<h1>Introducción</h1>
+<p>El jaguar (<em>Panthera onca</em>) es el felino de mayor tamaño en el continente americano y cumple un papel clave como depredador en la regulación de las poblaciones de presas y en el mantenimiento del equilibrio de los ecosistemas neotropicales <span class="citation" data-cites="quigley2017">@quigley2017</span>. Sin embargo, la especie ha sido extirpada de aproximadamente el 55% de su distribución histórica y la mayoría de sus subpoblaciones se encuentran clasificadas como En Peligro o En Peligro Crítico <span class="citation" data-cites="delatorre2018">@delatorre2018</span>. Estas pérdidas están asociadas principalmente a la fragmentación y pérdida de hábitat derivadas de la expansión agropecuaria y urbana, transformaciones del paisaje que afectan de manera directa el movimiento de los individuos: estudios a escala global han encontrado que los mamíferos terrestres que habitan zonas con mayor huella humana se desplazan, en promedio, entre la mitad y un tercio de la distancia que recorren en zonas de menor disturbio antropogénico <span class="citation" data-cites="tucker2018">@tucker2018</span>.</p>
+<p>El estudio del movimiento animal mediante telemetría GPS permite caracterizar de forma objetiva cómo los individuos usan el espacio y se desplazan a través de distintos paisajes, y se ha convertido en una herramienta central de la ecología del movimiento en las últimas dos décadas <span class="citation" data-cites="kays2015">@kays2015</span>. En el caso particular del jaguar, estudios previos basados en datos GPS han documentado una variación sustancial en el área de uso y los patrones de desplazamiento entre individuos y sitios de monitoreo <span class="citation" data-cites="morato2016">@morato2016</span>. En este contexto, el presente documento desarrolla un análisis exploratorio orientado a responder qué variación existe en la distancia recorrida y en la extensión espacial de las trayectorias de jaguares monitoreados mediante radiotelemetría GPS. Este análisis preliminar busca describir los patrones generales del conjunto de datos antes de avanzar hacia un análisis estadístico más detallado, e identificar diferencias asociadas a factores como el sexo del individuo y el país de monitoreo.</p>
+</section>
+<section id="metodologia" class="level1">
+<h1>METODOLOGIA</h1>
+<p>Se utilizó la base de datos pública “Jaguar movement database: a GPS-based movement dataset of an apex predator in the Neotropics” <span class="citation" data-cites="morato2018">@morato2018</span>, disponible en el repositorio Dryad (doi:10.5061/dryad.2dh0223). Esta base contiene 134.690 localizaciones GPS correspondientes a 117 individuos monitoreados en cinco países de la distribución de la especie (Brasil, Paraguay, Argentina, México y Costa Rica), junto con un archivo complementario con información de captura de cada individuo (sexo, edad estimada, peso y tipo de collar GPS).</p>
+<p>El procesamiento de los datos se realizó en el lenguaje y entorno estadístico R <span class="citation" data-cites="rcoreteam2025">@rcoreteam2025</span>. A partir de las localizaciones de cada individuo, ordenadas cronológicamente, se calculó la distancia geodésica entre puntos GPS consecutivos (paquete geosphere) y se sumó para obtener la distancia total recorrida (longitud de la trayectoria) por individuo. Adicionalmente se calculó el desplazamiento neto (distancia en línea recta entre el primer y el último punto) y la extensión espacial de cada trayectoria, estimada como el área del polígono convexo mínimo (MCP) que encierra todas las localizaciones del individuo, calculada con el paquete sf sobre coordenadas geográficas. Finalmente, el archivo con la información de los individuos fue depurado (estandarización de valores numéricos y de categorías de texto) y cruzado con las métricas de trayectoria mediante la columna de identificador individual, generando un único dataframe con una fila por jaguar. El manejo y resumen de los datos se apoyó en los paquetes dplyr, readr, lubridate y readxl, scales, knitr, sf y maps</p>
+<p>Para el análisis espacial, las localizaciones GPS y las trayectorias se representaron sobre mapas base de los cinco países de monitoreo, generados con el paquete maps <span class="citation" data-cites="maps2023">@maps2023</span>; los polígonos de extensión espacial (área MCP) se delimitaron con el paquete sf, como se describió anteriormente.</p>
+</section>
+<section id="resultados" class="level1">
+<h1>Resultados</h1>
+<p>La <a href="#tbl-resumen-general" class="quarto-xref">Tabla&nbsp;1</a> presenta el resumen general de las métricas de trayectoria para los 117 individuos del conjunto de datos. En promedio, los jaguares recorrieron 686,2 km durante su periodo de monitoreo, con una desviación estándar muy alta (840,5 km), lo que indica una variación considerable entre individuos. El desplazamiento neto promedio (8,4 km) es mucho menor que la distancia total recorrida, lo cual es esperable: las trayectorias no son lineales, sino que los jaguares regresan repetidamente a zonas ya visitadas dentro de su territorio.</p>
+<div class="cell">
+<div id="tbl-resumen-general" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resumen-general-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1: Resumen general de las métricas de trayectoria (media ± desviación estándar) para los 117 jaguares monitoreados.
+</figcaption>
+<div aria-describedby="tbl-resumen-general-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 23%">
+<col style="width: 27%">
+<col style="width: 16%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">n</th>
+<th style="text-align: left;">Distancia total (km)</th>
+<th style="text-align: left;">Desplazamiento neto (km)</th>
+<th style="text-align: left;">Área MCP (km²)</th>
+<th style="text-align: left;">Duración monitoreo (días)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">117</td>
+<td style="text-align: left;">686.2 ± 840.5</td>
+<td style="text-align: left;">8.4 ± 8.1</td>
+<td style="text-align: left;">264.7 ± 417.2</td>
+<td style="text-align: left;">294.6 ± 272.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Al desagregar por sexo (<a href="#tbl-resumen-sexo" class="quarto-xref">Tabla&nbsp;2</a>), los machos presentaron en promedio mayor distancia recorrida (816,0 km) y, sobre todo, una extensión espacial considerablemente mayor (409,8 km²) que las hembras (571,0 km y 136,0 km², respectivamente). Esta diferencia es consistente con la ecología conocida del jaguar, en la que los machos suelen mantener territorios más amplios que las hembras. La duración promedio de monitoreo fue similar entre ambos sexos (alrededor de 270-310 días), por lo que la diferencia en distancia y área no parece explicarse simplemente por un mayor tiempo de seguimiento en los machos.</p>
+<div class="cell">
+<div id="tbl-resumen-sexo" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resumen-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;2: Distancia total recorrida y área MCP según sexo (media ± desviación estándar).
+</figcaption>
+<div aria-describedby="tbl-resumen-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 3%">
+<col style="width: 22%">
+<col style="width: 13%">
+<col style="width: 22%">
+<col style="width: 8%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sexo</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Distancia media (km)</th>
+<th style="text-align: right;">DE distancia</th>
+<th style="text-align: right;">Área MCP media (km²)</th>
+<th style="text-align: right;">DE área</th>
+<th style="text-align: right;">Duración media (días)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Hembra</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">571</td>
+<td style="text-align: right;">809.7</td>
+<td style="text-align: right;">136.0</td>
+<td style="text-align: right;">145.7</td>
+<td style="text-align: right;">313.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Macho</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">816</td>
+<td style="text-align: right;">862.8</td>
+<td style="text-align: right;">409.8</td>
+<td style="text-align: right;">556.3</td>
+<td style="text-align: right;">273.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>La comparación por país (<a href="#tbl-resumen-pais" class="quarto-xref">Tabla&nbsp;3</a>) muestra que los individuos monitoreados en Paraguay presentaron, en promedio, la mayor distancia recorrida y área MCP entre los países con varios individuos, mientras que Brasil, con la muestra más grande (82 individuos), mostró valores promedio más bajos. El registro de Costa Rica corresponde a un único individuo, por lo que su valor (2.215,9 km) debe interpretarse cuidadosamente ya que no es representativo de un patrón poblacional.</p>
+<div class="cell">
+<div id="tbl-resumen-pais" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resumen-pais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;3: Distancia y área MCP promedio según país de monitoreo.
+</figcaption>
+<div aria-describedby="tbl-resumen-pais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">País</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Distancia media (km)</th>
+<th style="text-align: right;">Área MCP media (km²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Brazil</td>
+<td style="text-align: right;">82</td>
+<td style="text-align: right;">563.4</td>
+<td style="text-align: right;">194.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paraguay</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">955.9</td>
+<td style="text-align: right;">478.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mexico</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">893.3</td>
+<td style="text-align: right;">382.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Argentina</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">912.1</td>
+<td style="text-align: right;">281.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Costa Rica</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2215.9</td>
+<td style="text-align: right;">119.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>La <a href="#fig-distancia-sexo" class="quarto-xref">Figura&nbsp;1</a> muestra la distribución de la distancia total recorrida según sexo. Se observa una mediana algo mayor en los machos, pero también una amplia dispersión y la presencia de valores atípicos en ambos grupos, como el individuo hembra que superó los 5.900 km, asociada a un periodo de monitoreo particularmente largo.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-distancia-sexo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distancia-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Documento_files/figure-html/fig-distancia-sexo-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distancia-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Distancia total recorrida (km) según sexo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La <a href="#fig-area-sexo" class="quarto-xref">Figura&nbsp;2</a> confirma la diferencia en extensión espacial entre sexos observada en la <a href="#tbl-resumen-sexo" class="quarto-xref">Tabla&nbsp;2</a>: los machos no solo presentan una mediana de área MCP más alta, sino una dispersión mucho mayor, con varios individuos que superan los 1.000 km², mientras que la gran mayoría de las hembras se concentra en áreas menores a 500 km².</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-area-sexo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-area-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Documento_files/figure-html/fig-area-sexo-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-area-sexo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Extensión espacial de la trayectoria (área MCP, km²) según sexo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La <a href="#fig-distancia-pais" class="quarto-xref">Figura&nbsp;3</a> desagrega la distancia recorrida por país de monitoreo. Paraguay y México muestran mediana y dispersión más altas que Brasil, aunque hay que considerar que el tamaño de muestra es muy desigual entre países (de 82 individuos en Brasil a 1 en Costa Rica), lo que limita la comparabilidad directa entre estos grupos.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-distancia-pais" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distancia-pais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Documento_files/figure-html/fig-distancia-pais-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distancia-pais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Distancia total recorrida (km) según país de monitoreo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La <a href="#fig-distancia-vs-area" class="quarto-xref">Figura&nbsp;4</a> explora la relación entre la distancia recorrida y la extensión espacial de la trayectoria. Como es de esperar, ambas variables están positivamente asociadas: los individuos que recorrieron mayor distancia tienden a tener trayectorias que abarcan un área mayor. Sin embargo, la relación no es perfecta, como lo evidencia el individuo hembra con la mayor distancia recorrida (cerca de 5.900 km) pero un área MCP comparativamente pequeña, lo que sugiere un patrón de desplazamiento más lineal o repetitivo dentro de una zona acotada, en lugar de una exploración amplia del espacio.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-distancia-vs-area" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distancia-vs-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Documento_files/figure-html/fig-distancia-vs-area-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distancia-vs-area-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Relación entre la distancia total recorrida y el área MCP, diferenciada por sexo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Finalmente, la <a href="#fig-duracion-monitoreo" class="quarto-xref">Figura&nbsp;5</a> presenta la duración del periodo de monitoreo de cada individuo, una variable de control importante para la interpretación de los resultados anteriores: dado que la distancia total recorrida depende en parte de cuánto tiempo estuvo activo el collar GPS, la notable variación en la duración del monitoreo (entre unos pocos días y más de 1.400 días) contribuye a explicar parte de la dispersión observada en las métricas de trayectoria, y será un aspecto a tener en cuenta al definir el análisis estadístico formal.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-duracion-monitoreo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-duracion-monitoreo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Documento_files/figure-html/fig-duracion-monitoreo-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-duracion-monitoreo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Distribución de la duración del periodo de monitoreo (días) por individuo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="análisis-espacial" class="level1">
+<h1>Análisis espacial</h1>
+<p>Como complemento a las métricas numéricas, la <a href="#fig-mapa-localizaciones" class="quarto-xref">Figura&nbsp;6</a> ubica geográficamente todas las localizaciones GPS del conjunto de datos sobre los cinco países donde se realizó el monitoreo. Brasil y Paraguay concentran varios sitios de estudio distintos, mientras que México, Argentina y Costa Rica corresponden a uno o muy pocos sitios aislados, lo que coincide con las diferencias de tamaño de muestra observadas en la <a href="#tbl-resumen-pais" class="quarto-xref">Tabla&nbsp;3</a>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mapa-localizaciones" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mapa-localizaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="Documento_files/figure-html/fig-mapa-localizaciones-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mapa-localizaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Localizaciones GPS de jaguares monitoreados, coloreadas por país.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<pre><code></code></pre>
+<pre><code></code></pre>
+</section>
+<section id="referencias" class="level1">
+<h1>Referencias</h1>
+<p>Becker, R. A., Wilks, A. R., Brownrigg, R., Minka, T. P., &amp; Deckmyn, A. (2023). maps: Draw geographical maps. https://CRAN.R-project.org/package=maps</p>
+<p>De la Torre, J. A., González-Maya, J. F., Zarza, H., Ceballos, G., &amp; Medellín, R. A. (2018). The jaguar’s spots are darker than they appear: Assessing the global conservation status of the jaguar Panthera onca. Oryx, 52(2), 300-315. https://doi.org/10.1017/S0030605316001046</p>
+<p>Kays, R., Crofoot, M. C., Jetz, W., &amp; Wikelski, M. (2015). Terrestrial animal tracking as an eye on life and planet. Science, 348(6240), aaa2478. https://doi.org/10.1126/science.aaa2478</p>
+<p>Morato, R. G., Stabach, J. A., Fleming, C. H., Calabrese, J. M., De Paula, R. C., Ferraz, K. M. P. M., Kantek, D. L. Z., Miyazaki, S. S., Pereira, T. D. C., Araujo, G. R., Paviolo, A., Di Bitetti, M. S., De Angelo, C., Cruz, P., Lima, F., Cullen, L., Sana, D. A., Ramalho, E. E., Carvalho, M. M., &amp; Leimgruber, P. (2016). Space use and movement of a Neotropical top predator: The endangered jaguar. PLOS ONE, 11(12), e0168176. https://doi.org/10.1371/journal.pone.0168176</p>
+<p>Morato, R. G., Thompson, J. J., Paviolo, A., De la Torre, J. A., Lima, F., McBride, R. T., &amp; Ribeiro, M. C. (2018). Jaguar movement database: A GPS-based movement dataset of an apex predator in the Neotropics. Ecology, 99(7), 1691. https://doi.org/10.1002/ecy.2379</p>
+<p>Quigley, H., Foster, R., Petracca, L., Payan, E., Salom, R., &amp; Harmsen, B. (2017). Panthera onca (errata version published in 2018). The IUCN Red List of Threatened Species 2017: e.T15953A123791436. https://doi.org/10.2305/IUCN.UK.2017-3.RLTS.T15953A50658693.en R Core Team. (2025). R: A language and environment for statistical computing. R Foundation for Statistical Computing. https://www.R-project.org/</p>
+<p>Tucker, M. A., Böhning-Gaese, K., Fagan, W. F., Fryxell, J. M., Van Moorter, B., Alberts, S. C., &amp; Mueller, T. (2018). Moving in the Anthropocene: Global reductions in terrestrial mammalian movements. Science, 359(6374), 466-469. https://doi.org/10.1126/science.aam9712</p>
+<div id="refs" role="list">
+
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

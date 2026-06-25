@@ -1,0 +1,250 @@
+---
+title: "Variación en la distancia recorrida y la extensión espacial de las trayectorias de jaguares (*Panthera onca*) monitoreados mediante telemetría GPS"
+author: "luisa Maria Perez Badel"
+format: html
+editor: visual 
+lang: es
+---
+
+```{r}
+#| label: setup
+#| include: false
+
+library(dplyr)
+library(readr)
+library(lubridate)
+library(ggplot2)
+library(scales)
+library(knitr)
+library(sf)
+library(maps)
+
+# --- Datos para tablas y gráficas (resumen por individuo) ---
+datos_completos <- read_csv("jaguar_datos_completos.csv", show_col_types = FALSE) %>%
+  mutate(Sex = factor(Sex, levels = c("Female", "Male"), labels = c("Hembra", "Macho")))
+
+theme_set(theme_minimal(base_size = 13))
+paleta <- c("Hembra" = "#D55E00", "Macho" = "#0072B2")
+
+# --- Datos para los mapas (localizaciones GPS crudas) ---
+mov <- read_csv("jaguar_movement_data.csv", show_col_types = FALSE) %>%
+  rename(
+    id       = `individual.local.identifier (ID)`,
+    longitud = location.long,
+    latitud  = location.lat
+  ) %>%
+  mutate(timestamp = mdy_hm(timestamp)) %>%
+  filter(!is.na(timestamp), !is.na(longitud), !is.na(latitud)) %>%
+  arrange(id, timestamp) %>%
+  left_join(datos_completos %>% select(id, Sex), by = "id")
+
+paises_jaguar <- c("Brazil", "Paraguay", "Argentina", "Mexico", "Costa Rica")
+mapa_base <- map_data("world", region = paises_jaguar) %>%
+  rename(country = region)
+
+# --- Individuo de ejemplo para el mapa 3 (mayor área MCP del dataset) ---
+ejemplo_id   <- datos_completos %>% filter(area_mcp_km2 == max(area_mcp_km2, na.rm = TRUE)) %>% pull(id)
+ejemplo      <- mov %>% filter(id == ejemplo_id)
+info_ejemplo <- datos_completos %>% filter(id == ejemplo_id)
+
+pts_sf  <- st_as_sf(ejemplo, coords = c("longitud", "latitud"), crs = 4326)
+hull_sf <- st_convex_hull(st_union(pts_sf))
+```
+
+# Introducción
+
+El jaguar (*Panthera onca*) es el felino de mayor tamaño en el continente americano y cumple un papel clave como depredador en la regulación de las poblaciones de presas y en el mantenimiento del equilibrio de los ecosistemas neotropicales @quigley2017. Sin embargo, la especie ha sido extirpada de aproximadamente el 55% de su distribución histórica y la mayoría de sus subpoblaciones se encuentran clasificadas como En Peligro o En Peligro Crítico @delatorre2018. Estas pérdidas están asociadas principalmente a la fragmentación y pérdida de hábitat derivadas de la expansión agropecuaria y urbana, transformaciones del paisaje que afectan de manera directa el movimiento de los individuos: estudios a escala global han encontrado que los mamíferos terrestres que habitan zonas con mayor huella humana se desplazan, en promedio, entre la mitad y un tercio de la distancia que recorren en zonas de menor disturbio antropogénico @tucker2018.
+
+El estudio del movimiento animal mediante telemetría GPS permite caracterizar de forma objetiva cómo los individuos usan el espacio y se desplazan a través de distintos paisajes, y se ha convertido en una herramienta central de la ecología del movimiento en las últimas dos décadas @kays2015. En el caso particular del jaguar, estudios previos basados en datos GPS han documentado una variación sustancial en el área de uso y los patrones de desplazamiento entre individuos y sitios de monitoreo @morato2016. En este contexto, el presente documento desarrolla un análisis exploratorio orientado a responder qué variación existe en la distancia recorrida y en la extensión espacial de las trayectorias de jaguares monitoreados mediante radiotelemetría GPS. Este análisis preliminar busca describir los patrones generales del conjunto de datos antes de avanzar hacia un análisis estadístico más detallado, e identificar diferencias asociadas a factores como el sexo del individuo y el país de monitoreo.
+
+# METODOLOGIA
+
+Se utilizó la base de datos pública "Jaguar movement database: a GPS-based movement dataset of an apex predator in the Neotropics" @morato2018, disponible en el repositorio Dryad (doi:10.5061/dryad.2dh0223). Esta base contiene 134.690 localizaciones GPS correspondientes a 117 individuos monitoreados en cinco países de la distribución de la especie (Brasil, Paraguay, Argentina, México y Costa Rica), junto con un archivo complementario con información de captura de cada individuo (sexo, edad estimada, peso y tipo de collar GPS).
+
+El procesamiento de los datos se realizó en el lenguaje y entorno estadístico R @rcoreteam2025. A partir de las localizaciones de cada individuo, ordenadas cronológicamente, se calculó la distancia geodésica entre puntos GPS consecutivos (paquete geosphere) y se sumó para obtener la distancia total recorrida (longitud de la trayectoria) por individuo. Adicionalmente se calculó el desplazamiento neto (distancia en línea recta entre el primer y el último punto) y la extensión espacial de cada trayectoria, estimada como el área del polígono convexo mínimo (MCP) que encierra todas las localizaciones del individuo, calculada con el paquete sf sobre coordenadas geográficas. Finalmente, el archivo con la información de los individuos fue depurado (estandarización de valores numéricos y de categorías de texto) y cruzado con las métricas de trayectoria mediante la columna de identificador individual, generando un único dataframe con una fila por jaguar. El manejo y resumen de los datos se apoyó en los paquetes dplyr, readr, lubridate y readxl, scales, knitr, sf y maps
+
+Para el análisis espacial, las localizaciones GPS y las trayectorias se representaron sobre mapas base de los cinco países de monitoreo, generados con el paquete maps @maps2023; los polígonos de extensión espacial (área MCP) se delimitaron con el paquete sf, como se describió anteriormente.
+
+# Resultados
+
+La @tbl-resumen-general presenta el resumen general de las métricas de trayectoria para los 117 individuos del conjunto de datos. En promedio, los jaguares recorrieron 686,2 km durante su periodo de monitoreo, con una desviación estándar muy alta (840,5 km), lo que indica una variación considerable entre individuos. El desplazamiento neto promedio (8,4 km) es mucho menor que la distancia total recorrida, lo cual es esperable: las trayectorias no son lineales, sino que los jaguares regresan repetidamente a zonas ya visitadas dentro de su territorio.
+
+```{r}
+#| label: tbl-resumen-general
+#| tbl-cap: "Resumen general de las métricas de trayectoria (media ± desviación estándar) para los 117 jaguares monitoreados."
+#| echo: false
+
+tabla_general <- datos_completos %>%
+  summarise(
+    n = n(),
+    `Distancia total (km)` = sprintf("%.1f ± %.1f", mean(distancia_total_km), sd(distancia_total_km)),
+    `Desplazamiento neto (km)` = sprintf("%.1f ± %.1f", mean(desplazamiento_neto_km, na.rm = TRUE), sd(desplazamiento_neto_km, na.rm = TRUE)),
+    `Área MCP (km²)` = sprintf("%.1f ± %.1f", mean(area_mcp_km2, na.rm = TRUE), sd(area_mcp_km2, na.rm = TRUE)),
+    `Duración monitoreo (días)` = sprintf("%.1f ± %.1f", mean(duracion_dias), sd(duracion_dias))
+  )
+kable(tabla_general)
+```
+
+Al desagregar por sexo (@tbl-resumen-sexo), los machos presentaron en promedio mayor distancia recorrida (816,0 km) y, sobre todo, una extensión espacial considerablemente mayor (409,8 km²) que las hembras (571,0 km y 136,0 km², respectivamente). Esta diferencia es consistente con la ecología conocida del jaguar, en la que los machos suelen mantener territorios más amplios que las hembras. La duración promedio de monitoreo fue similar entre ambos sexos (alrededor de 270-310 días), por lo que la diferencia en distancia y área no parece explicarse simplemente por un mayor tiempo de seguimiento en los machos.
+
+```{r}
+#| label: tbl-resumen-sexo
+#| tbl-cap: "Distancia total recorrida y área MCP según sexo (media ± desviación estándar)."
+#| echo: false
+
+tabla_sexo <- datos_completos %>%
+  group_by(Sexo = Sex) %>%
+  summarise(
+    n = n(),
+    `Distancia media (km)` = round(mean(distancia_total_km), 1),
+    `DE distancia` = round(sd(distancia_total_km), 1),
+    `Área MCP media (km²)` = round(mean(area_mcp_km2, na.rm = TRUE), 1),
+    `DE área` = round(sd(area_mcp_km2, na.rm = TRUE), 1),
+    `Duración media (días)` = round(mean(duracion_dias), 1)
+  )
+kable(tabla_sexo)
+```
+
+La comparación por país (@tbl-resumen-pais) muestra que los individuos monitoreados en Paraguay presentaron, en promedio, la mayor distancia recorrida y área MCP entre los países con varios individuos, mientras que Brasil, con la muestra más grande (82 individuos), mostró valores promedio más bajos. El registro de Costa Rica corresponde a un único individuo, por lo que su valor (2.215,9 km) debe interpretarse cuidadosamente ya que no es representativo de un patrón poblacional.
+
+```{r}
+#| label: tbl-resumen-pais
+#| tbl-cap: "Distancia y área MCP promedio según país de monitoreo."
+#| echo: false
+
+tabla_pais <- datos_completos %>%
+  group_by(País = pais) %>%
+  summarise(
+    n = n(),
+    `Distancia media (km)` = round(mean(distancia_total_km), 1),
+    `Área MCP media (km²)` = round(mean(area_mcp_km2, na.rm = TRUE), 1)
+  ) %>%
+  arrange(desc(n))
+kable(tabla_pais)
+```
+
+La @fig-distancia-sexo muestra la distribución de la distancia total recorrida según sexo. Se observa una mediana algo mayor en los machos, pero también una amplia dispersión y la presencia de valores atípicos en ambos grupos, como el individuo hembra que superó los 5.900 km, asociada a un periodo de monitoreo particularmente largo.
+
+```{r}
+#| label: fig-distancia-sexo
+#| fig-cap: "Distancia total recorrida (km) según sexo."
+#| echo: false
+#| warning: false
+
+ggplot(datos_completos, aes(Sex, distancia_total_km, fill = Sex)) +
+  geom_boxplot(width = 0.5, outlier.shape = NA, alpha = 0.85) +
+  geom_jitter(width = 0.12, alpha = 0.5, size = 1.8, color = "grey20") +
+  scale_fill_manual(values = paleta, guide = "none") +
+  scale_y_continuous(labels = comma) +
+  labs(x = NULL, y = "Distancia total (km)")
+```
+
+La @fig-area-sexo confirma la diferencia en extensión espacial entre sexos observada en la @tbl-resumen-sexo: los machos no solo presentan una mediana de área MCP más alta, sino una dispersión mucho mayor, con varios individuos que superan los 1.000 km², mientras que la gran mayoría de las hembras se concentra en áreas menores a 500 km².
+
+```{r}
+#| label: fig-area-sexo
+#| fig-cap: "Extensión espacial de la trayectoria (área MCP, km²) según sexo."
+#| echo: false
+#| warning: false
+
+ggplot(datos_completos, aes(Sex, area_mcp_km2, fill = Sex)) +
+  geom_boxplot(width = 0.5, outlier.shape = NA, alpha = 0.85) +
+  geom_jitter(width = 0.12, alpha = 0.5, size = 1.8, color = "grey20") +
+  scale_fill_manual(values = paleta, guide = "none") +
+  scale_y_continuous(labels = comma) +
+  labs(x = NULL, y = "Área MCP (km²)")
+```
+
+La @fig-distancia-pais desagrega la distancia recorrida por país de monitoreo. Paraguay y México muestran mediana y dispersión más altas que Brasil, aunque hay que considerar que el tamaño de muestra es muy desigual entre países (de 82 individuos en Brasil a 1 en Costa Rica), lo que limita la comparabilidad directa entre estos grupos.
+
+```{r}
+#| label: fig-distancia-pais
+#| fig-cap: "Distancia total recorrida (km) según país de monitoreo."
+#| echo: false
+#| warning: false
+
+ggplot(datos_completos, aes(reorder(pais, distancia_total_km, median), distancia_total_km)) +
+  geom_boxplot(fill = "#56B4E9", alpha = 0.85, outlier.shape = NA) +
+  geom_jitter(width = 0.12, alpha = 0.5, size = 1.6, color = "grey20") +
+  scale_y_continuous(labels = comma) +
+  labs(x = NULL, y = "Distancia total (km)") +
+  coord_flip()
+```
+
+La @fig-distancia-vs-area explora la relación entre la distancia recorrida y la extensión espacial de la trayectoria. Como es de esperar, ambas variables están positivamente asociadas: los individuos que recorrieron mayor distancia tienden a tener trayectorias que abarcan un área mayor. Sin embargo, la relación no es perfecta, como lo evidencia el individuo hembra con la mayor distancia recorrida (cerca de 5.900 km) pero un área MCP comparativamente pequeña, lo que sugiere un patrón de desplazamiento más lineal o repetitivo dentro de una zona acotada, en lugar de una exploración amplia del espacio.
+
+```{r}
+#| label: fig-distancia-vs-area
+#| fig-cap: "Relación entre la distancia total recorrida y el área MCP, diferenciada por sexo."
+#| echo: false
+#| warning: false
+#| message: false
+
+ggplot(datos_completos, aes(distancia_total_km, area_mcp_km2, color = Sex)) +
+  geom_point(size = 2.4, alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8, color = "grey30", linetype = "dashed") +
+  scale_color_manual(values = paleta, name = "Sexo") +
+  scale_x_continuous(labels = comma) +
+  scale_y_continuous(labels = comma) +
+  labs(x = "Distancia total (km)", y = "Área MCP (km²)")
+```
+
+Finalmente, la @fig-duracion-monitoreo presenta la duración del periodo de monitoreo de cada individuo, una variable de control importante para la interpretación de los resultados anteriores: dado que la distancia total recorrida depende en parte de cuánto tiempo estuvo activo el collar GPS, la notable variación en la duración del monitoreo (entre unos pocos días y más de 1.400 días) contribuye a explicar parte de la dispersión observada en las métricas de trayectoria, y será un aspecto a tener en cuenta al definir el análisis estadístico formal.
+
+```{r}
+#| label: fig-duracion-monitoreo
+#| fig-cap: "Distribución de la duración del periodo de monitoreo (días) por individuo."
+#| echo: false
+#| warning: false
+
+ggplot(datos_completos, aes(duracion_dias)) +
+  geom_histogram(bins = 25, fill = "#999999", color = "white") +
+  labs(x = "Duración (días)", y = "N° de individuos")
+```
+
+# Análisis espacial
+
+Como complemento a las métricas numéricas, la @fig-mapa-localizaciones ubica geográficamente todas las localizaciones GPS del conjunto de datos sobre los cinco países donde se realizó el monitoreo. Brasil y Paraguay concentran varios sitios de estudio distintos, mientras que México, Argentina y Costa Rica corresponden a uno o muy pocos sitios aislados, lo que coincide con las diferencias de tamaño de muestra observadas en la @tbl-resumen-pais.
+
+```{r}
+#| label: fig-mapa-localizaciones
+#| fig-cap: "Localizaciones GPS de jaguares monitoreados, coloreadas por país."
+#| fig-width: 7
+#| fig-height: 6
+#| echo: false
+#| warning: false
+
+ggplot() +
+  geom_polygon(data = mapa_base, aes(long, lat, group = group),
+               fill = "grey95", color = "grey70", linewidth = 0.2) +
+  geom_point(data = mov, aes(longitud, latitud, color = country),
+             size = 0.4, alpha = 0.45) +
+  coord_quickmap() +
+  labs(x = NULL, y = NULL, color = "País") +
+  theme_minimal(base_size = 12)
+```
+
+```         
+```
+
+```         
+```
+
+# Referencias
+
+Becker, R. A., Wilks, A. R., Brownrigg, R., Minka, T. P., & Deckmyn, A. (2023). maps: Draw geographical maps. https://CRAN.R-project.org/package=maps
+
+De la Torre, J. A., González-Maya, J. F., Zarza, H., Ceballos, G., & Medellín, R. A. (2018). The jaguar's spots are darker than they appear: Assessing the global conservation status of the jaguar Panthera onca. Oryx, 52(2), 300-315. https://doi.org/10.1017/S0030605316001046
+
+Kays, R., Crofoot, M. C., Jetz, W., & Wikelski, M. (2015). Terrestrial animal tracking as an eye on life and planet. Science, 348(6240), aaa2478. https://doi.org/10.1126/science.aaa2478
+
+Morato, R. G., Stabach, J. A., Fleming, C. H., Calabrese, J. M., De Paula, R. C., Ferraz, K. M. P. M., Kantek, D. L. Z., Miyazaki, S. S., Pereira, T. D. C., Araujo, G. R., Paviolo, A., Di Bitetti, M. S., De Angelo, C., Cruz, P., Lima, F., Cullen, L., Sana, D. A., Ramalho, E. E., Carvalho, M. M., & Leimgruber, P. (2016). Space use and movement of a Neotropical top predator: The endangered jaguar. PLOS ONE, 11(12), e0168176. https://doi.org/10.1371/journal.pone.0168176
+
+Morato, R. G., Thompson, J. J., Paviolo, A., De la Torre, J. A., Lima, F., McBride, R. T., & Ribeiro, M. C. (2018). Jaguar movement database: A GPS-based movement dataset of an apex predator in the Neotropics. Ecology, 99(7), 1691. https://doi.org/10.1002/ecy.2379
+
+Quigley, H., Foster, R., Petracca, L., Payan, E., Salom, R., & Harmsen, B. (2017). Panthera onca (errata version published in 2018). The IUCN Red List of Threatened Species 2017: e.T15953A123791436. https://doi.org/10.2305/IUCN.UK.2017-3.RLTS.T15953A50658693.en R Core Team. (2025). R: A language and environment for statistical computing. R Foundation for Statistical Computing. https://www.R-project.org/
+
+Tucker, M. A., Böhning-Gaese, K., Fagan, W. F., Fryxell, J. M., Van Moorter, B., Alberts, S. C., & Mueller, T. (2018). Moving in the Anthropocene: Global reductions in terrestrial mammalian movements. Science, 359(6374), 466-469. https://doi.org/10.1126/science.aam9712
+
+::: {#refs}
+:::
